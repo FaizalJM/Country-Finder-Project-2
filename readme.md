@@ -1,81 +1,182 @@
-# Cloudly
+# 🌍 Country Finder
 
-A clean, responsive weather app. Search any city to see the current weather and a 5-day forecast, built with vanilla HTML, CSS and JavaScript.
+<p align="center">
+  <img src="https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white" alt="HTML5">
+  <img src="https://img.shields.io/badge/CSS3-1572B6?logo=css3&logoColor=white" alt="CSS3">
+  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black" alt="JavaScript">
+  <img src="https://img.shields.io/badge/Status-Study%20Project-blue" alt="Status">
+</p>
 
+<p align="center">
+  A simple and responsive application to explore information about countries around the world.
+</p>
 
-**Live demo:** _add your link here_
+---
 
-## Features
+## 📖 About the Project
 
-- Search weather by city name
-- Current conditions: temperature, description, "feels like", humidity and wind speed
-- 5-day forecast with one card per day (weekday, icon and temperature)
-- Loading spinner while data is being fetched
-- Friendly error messages for unknown cities and connection problems
-- Remembers your last search with `localStorage`, so the weather is still there when you come back
-- Glassmorphism design with entrance animations
-- Responsive layout for phone and desktop
+**Country Finder** is my second front-end study project, developed as part of my journey towards becoming a Full Stack Developer.
 
-## Tech stack
+The idea came from a personal curiosity: I often wondered how many people lived in different countries and what their capitals were.
 
-- HTML5
-- CSS3 (flexbox, grid, keyframe animations, `backdrop-filter`)
-- JavaScript (ES6+, `async/await`, `fetch`)
-- [OpenWeatherMap API](https://openweathermap.org/api): `weather` and `forecast` endpoints
+I decided to turn that curiosity into a practical project where users can search for a country and discover useful information about it.
 
-## How it works
+The main goal was also to practise JavaScript and learn how to work with real data from a REST API.
 
-1. The user types a city and clicks **Search**.
-2. The app calls two endpoints: `/weather` for the current conditions and `/forecast` for the next 5 days.
-3. The forecast endpoint returns data every 3 hours (about 40 entries), so the app keeps only the **12:00** entry of each day to build one card per day.
-4. The result is rendered on the page and saved in `localStorage`.
-5. On the next visit, the saved result is shown automatically.
+## 📸 Preview
 
-## Getting started
+![Country Finder Screenshot](screenshot/country-finder.png)
 
-1. Clone the repository:
+## 🔗 Live Demo
 
-   ```bash
-   git clone https://github.com/your-username/cloudly.git
-   cd cloudly
-   ```
+[Explore Country Finder](YOUR_LIVE_DEMO_URL)
 
-2. Get a free API key at [openweathermap.org](https://openweathermap.org/api). New keys can take a few minutes to activate.
+## ✨ Features
 
-3. Open `script.js` and replace the key in both request URLs with your own:
+- Search for countries by name.
+- Display country flags and names.
+- View capital cities and population.
+- Display continent, language and currency.
+- Format population numbers for better readability.
+- Loading spinner while fetching data.
+- Error messages for unsuccessful searches and connection problems.
+- Remember the last searched country using Local Storage.
+- Responsive interface for mobile and desktop.
+- Dark navy and coral visual design.
 
-   ```js
-   const API_KEY = "YOUR_API_KEY";
-   ```
+## 🛠️ Technologies
 
-4. Open `index.html` in your browser, or use an extension like Live Server in VS Code.
+| Technology | Purpose |
+|---|---|
+| HTML5 | Page structure |
+| CSS3 | Styling, Flexbox, Grid and animations |
+| JavaScript ES6+ | Application logic and DOM manipulation |
+| Fetch API | Fetching external data |
+| REST API | Country information |
+| Local Storage | Saving the last search |
 
-> **Security note:** this is a front-end only project, so the API key is visible to anyone who opens the browser dev tools. Never commit a key you cannot afford to lose, and use the free tier only.
+**API:** [countries.dev](https://countries.dev)
 
-## Project structure
+## ⚙️ How It Works
 
+1. The user enters a country name.
+2. JavaScript captures the input.
+3. The application sends a request to the REST API using `fetch()`.
+4. A loading spinner appears while waiting for the response.
+5. The returned JSON data is processed.
+6. The country information is dynamically displayed on the page.
+7. The result is saved in `localStorage` for future visits.
+
+### API Endpoint
+
+```text
+https://countries.dev/name/{country-name}
 ```
-cloudly/
+
+### Information Retrieved
+
+| API Data | Displayed Information |
+|---|---|
+| `flags.png` | Country flag |
+| `name` | Country name |
+| `capital` | Capital city |
+| `population` | Population |
+| `region` | Continent |
+| `languages[0].name` | Language |
+| `currencies[0].name` | Currency |
+
+## 🧩 Challenges & Solutions
+
+During development, I faced some challenges that helped me improve my debugging and problem-solving skills.
+
+| Challenge | Solution |
+|---|---|
+| Finding a suitable country API | Switched to countries.dev |
+| Incorrect endpoint returning HTML | Identified and used the correct JSON endpoint |
+| API returning an array instead of an object | Accessed the first result using `data[0]` |
+| Accessing nested languages and currencies | Used array indexing |
+| Repeated rendering code | Created a reusable function |
+| Losing the previous result after refreshing | Implemented Local Storage |
+
+## 🚀 Getting Started
+
+### 1. Clone the repository
+
+```bash
+git clone YOUR_REPOSITORY_URL
+```
+
+### 2. Enter the project folder
+
+```bash
+cd country-finder
+```
+
+### 3. Run the application
+
+Open `index.html` in your browser.
+
+You can also use Live Server in Visual Studio Code.
+
+**Requirements:**
+- A modern web browser.
+- Internet connection to retrieve country information.
+
+No additional dependencies or API keys are required.
+
+## 📁 Project Structure
+
+country-finder/
+│
 ├── index.html
 ├── style.css
-└── script.js
-```
+├── script.js
+│
+├── screenshot/
+│   └── country-finder.png
+│
+└── README.md
 
-## What I learned
+## 📚 What I Learned
 
-- Consuming a REST API with `fetch` and `async/await`
-- Working with nested JSON and filtering arrays of data
-- Handling errors with `try/catch` and checking API response codes
-- Persisting data with `localStorage`
-- Building a responsive layout and CSS animations without a framework
+Through this project, I practised and improved my understanding of:
 
-## Future improvements
+- Consuming REST APIs with `fetch()`.
+- Working with asynchronous JavaScript using `async/await`.
+- Reading and navigating nested JSON data.
+- Handling errors using `try/catch` and `response.ok`.
+- Manipulating the DOM dynamically.
+- Saving information using `localStorage`.
+- Debugging API requests and endpoint problems.
+- Creating reusable JavaScript functions.
+- Building responsive interfaces with CSS.
 
-- Search by the user's current location (Geolocation API)
-- Toggle between Celsius and Fahrenheit
-- Hourly forecast view
-- Move the API call to a small backend so the key is not exposed
+## ⚠️ Known Limitations
 
-## Author
+- Only the first matching country is displayed.
+- Only the first language and currency are shown.
+- Search requires a reasonably complete country name.
+- No autocomplete suggestions yet.
 
-**Faizal Jamal** · [GitHub](https://github.com/FaizalJM)
+## 🔮 Future Improvements
+
+- [ ] Add autocomplete search suggestions.
+- [ ] Display all available languages and currencies.
+- [ ] Support multiple search results.
+- [ ] Add more country information, such as area and time zones.
+- [ ] Improve search flexibility.
+- [ ] Create a detailed country information view.
+
+## 👨‍💻 Author
+
+**Faizal Jamal**
+
+Aspiring Full Stack Developer, learning by building practical projects and continuously improving my programming skills.
+
+- GitHub: [@FaizalJM](https://github.com/FaizalJM)
+
+---
+
+<p align="center">
+  Built with HTML, CSS and JavaScript.
+</p>
