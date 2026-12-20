@@ -29,7 +29,7 @@ The main goal was also to practise JavaScript and learn how to work with real da
 
 ## 🔗 Live Demo
 
-[Explore Country Finder](YOUR_LIVE_DEMO_URL)
+[Explore Country Finder](https://faizaljm.github.io/Country-Finder-Project-2/)
 
 ## ✨ Features
 
@@ -103,7 +103,7 @@ During development, I faced some challenges that helped me improve my debugging 
 ### 1. Clone the repository
 
 ```bash
-git clone YOUR_REPOSITORY_URL
+https://github.com/FaizalJM/Country-Finder-Project-2
 ```
 
 ### 2. Enter the project folder
